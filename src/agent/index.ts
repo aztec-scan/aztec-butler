@@ -26,6 +26,7 @@ import { LocalEntryQueueEtaScraper } from "./scrapers/entry-queue-eta-scraper.js
 import { GlobalStatsScraper } from "./scrapers/global-stats-scraper.js";
 import { LocalKeyScraper } from "./scrapers/local-key-scraper.js";
 import { LocalStatusScraper } from "./scrapers/local-status-scraper.js";
+import { PayoutAuditScraper } from "./scrapers/payout-audit-scraper.js";
 import { PublisherBalanceScraper } from "./scrapers/publisher-balance-scraper.js";
 import { RewardsStatsScraper } from "./scrapers/rewards-scraper.js";
 import { initAgentState } from "./state.js";
@@ -82,6 +83,12 @@ const buildScrapers = (config: AgentConfig, chain: AgentChainContext): Registere
       scrapers.push({
         scraper: new RewardsStatsScraper(config, chain),
         intervalMs: config.rewardsIntervalMs,
+      });
+    }
+    if (config.payoutAuditEnabled) {
+      scrapers.push({
+        scraper: new PayoutAuditScraper(config),
+        intervalMs: config.payoutAuditIntervalMs,
       });
     }
   }

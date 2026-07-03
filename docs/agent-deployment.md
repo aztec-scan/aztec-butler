@@ -47,6 +47,11 @@ The agent reads the standard per-network base env file
 | `BUTLER_AGENT_ENTRY_QUEUE_ETA_INTERVAL_MS` | `120000` | Entry-queue ETA scraper interval (`node`/`all`). |
 | `BUTLER_AGENT_REWARDS_ENABLED` | `false` | Enable the staking-rewards scraper (`global`/`all` mode). |
 | `BUTLER_AGENT_REWARDS_INTERVAL_MS` | `3600000` | Rewards scraper interval. |
+| `BUTLER_AGENT_PAYOUT_AUDIT_ENABLED` | `true` | Enable public GitHub payout-audit freshness scrape (`global`/`all` mode). |
+| `BUTLER_AGENT_PAYOUT_AUDIT_INTERVAL_MS` | `900000` | Payout audit scrape interval. |
+| `BUTLER_AGENT_PAYOUT_AUDIT_REPO` | `aztec-scan/aztec-payout-audit` | Public audit repo (`owner/name`). |
+| `BUTLER_AGENT_PAYOUT_AUDIT_BRANCH` | `main` | Public audit repo branch. |
+| `BUTLER_AGENT_PAYOUT_AUDIT_RUNS_PATH` | `runs` | Directory containing `epoch-<from>-<to>-*.json` audits. |
 
 The per-scraper boolean toggles were removed — the run mode determines the
 scraper set.
@@ -186,6 +191,11 @@ deployment that is the **monitoring server**; the sequencer hosts run
 | `aztec_butler_global_provider_queue_length` | `network, registry` |
 | `aztec_butler_global_provider_next_arrival_timestamp` | `network, registry` |
 | `aztec_butler_global_last_scraped_timestamp` | `network, scraper` |
+| `aztec_butler_payout_audit_latest_published_timestamp` | `network, repo, branch, file, run_id, provider_id` |
+| `aztec_butler_payout_audit_latest_audit_timestamp` | `network, repo, branch, file, run_id, provider_id` |
+| `aztec_butler_payout_audit_latest_from_epoch` | `network, repo, branch, file, run_id, provider_id` |
+| `aztec_butler_payout_audit_latest_to_epoch` | `network, repo, branch, file, run_id, provider_id` |
+| `aztec_butler_payout_audit_files_total` | `network, repo, branch` |
 | `aztec_butler_staking_rewards_pending_aztec` | `network, coinbase` |
 | `aztec_butler_staking_rewards_our_share_aztec` | `network, coinbase` |
 
@@ -218,6 +228,13 @@ Local lifecycle breakdown:
 sum by (network, host, registry, state) (
   aztec_butler_attester_lifecycle_state{network="mainnet"}
 )
+```
+
+Payout audit “X ago” panel (Prometheus adds `_seconds` for timestamp gauges with
+unit `s`):
+
+```promql
+time() - aztec_butler_payout_audit_latest_published_timestamp_seconds{network="mainnet"}
 ```
 
 ---

@@ -50,6 +50,10 @@ const DEFAULT_SCRAPE_INTERVAL_MS = 30_000;
 const DEFAULT_GLOBAL_SCRAPE_INTERVAL_MS = 60_000;
 const DEFAULT_ENTRY_QUEUE_ETA_INTERVAL_MS = 120_000;
 const DEFAULT_REWARDS_INTERVAL_MS = 3_600_000;
+const DEFAULT_PAYOUT_AUDIT_INTERVAL_MS = 900_000;
+const DEFAULT_PAYOUT_AUDIT_REPO = "aztec-scan/aztec-payout-audit";
+const DEFAULT_PAYOUT_AUDIT_BRANCH = "main";
+const DEFAULT_PAYOUT_AUDIT_RUNS_PATH = "runs";
 
 export interface AgentConfig {
   network: string;
@@ -96,6 +100,14 @@ export interface AgentConfig {
   rewardTokenAddress?: string;
   /** Recipient counted as "ours" in split allocations; default = the provider's rewardsRecipient. */
   safeAddress?: string;
+
+  // ── payout audit freshness (global/all mode) ─────────────────────────
+  /** Enable public GitHub payout-audit scrape. */
+  payoutAuditEnabled: boolean;
+  payoutAuditIntervalMs: number;
+  payoutAuditRepo: string;
+  payoutAuditBranch: string;
+  payoutAuditRunsPath: string;
 
   // ── OTLP export ──────────────────────────────────────────────────────
   otlp: {
@@ -184,6 +196,17 @@ export const buildAgentConfig = (
       env.BUTLER_AGENT_REWARDS_INTERVAL_MS,
       DEFAULT_REWARDS_INTERVAL_MS,
     ),
+    payoutAuditEnabled: parseBool(env.BUTLER_AGENT_PAYOUT_AUDIT_ENABLED, true),
+    payoutAuditIntervalMs: positiveInt(
+      "BUTLER_AGENT_PAYOUT_AUDIT_INTERVAL_MS",
+      env.BUTLER_AGENT_PAYOUT_AUDIT_INTERVAL_MS,
+      DEFAULT_PAYOUT_AUDIT_INTERVAL_MS,
+    ),
+    payoutAuditRepo: env.BUTLER_AGENT_PAYOUT_AUDIT_REPO?.trim() || DEFAULT_PAYOUT_AUDIT_REPO,
+    payoutAuditBranch: env.BUTLER_AGENT_PAYOUT_AUDIT_BRANCH?.trim() || DEFAULT_PAYOUT_AUDIT_BRANCH,
+    payoutAuditRunsPath:
+      env.BUTLER_AGENT_PAYOUT_AUDIT_RUNS_PATH?.trim().replace(/^\/+|\/+$/g, "") ||
+      DEFAULT_PAYOUT_AUDIT_RUNS_PATH,
     otlp: {
       enabled: parseBool(env.BUTLER_AGENT_OTLP_ENABLED, true),
       endpoint: env.BUTLER_AGENT_OTLP_ENDPOINT?.trim() || DEFAULT_OTLP_ENDPOINT,

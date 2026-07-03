@@ -80,12 +80,29 @@ export interface CoinbaseRewardState {
   lastUpdated: Date;
 }
 
+export interface PayoutAuditState {
+  repo: string;
+  branch: string;
+  path: string;
+  file: string;
+  htmlUrl: string;
+  runId: string;
+  providerId: string;
+  fromEpoch: number;
+  toEpoch: number;
+  publishedTimestamp: number;
+  auditTimestamp: number;
+  filesTotal: number;
+  lastUpdated: Date;
+}
+
 export interface GlobalSequencerState {
   network: string;
   registries: Partial<Record<Registry, ProviderQueueState>>;
   entryQueue: EntryQueueStatsState | null;
   /** keyed by lowercase coinbase address */
   rewards: Map<string, CoinbaseRewardState>;
+  payoutAudit: PayoutAuditState | null;
   /** per-scraper last successful scrape time (unix seconds) */
   lastScraped: Map<string, number>;
 }
@@ -114,6 +131,7 @@ export const initAgentState = (network: string, host: string): AgentState => {
       registries: {},
       entryQueue: null,
       rewards: new Map(),
+      payoutAudit: null,
       lastScraped: new Map(),
     },
   };

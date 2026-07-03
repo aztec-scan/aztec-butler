@@ -135,6 +135,34 @@ test("honours BUTLER_AGENT_OTLP_ENABLED=false", () => {
   assert.equal(config.otlp.enabled, false);
 });
 
+test("enables payout audit scrape by default for global agent config", () => {
+  const config = buildAgentConfig(validEnv(), "mainnet", "global");
+  assert.equal(config.payoutAuditEnabled, true);
+  assert.equal(config.payoutAuditIntervalMs, 900_000);
+  assert.equal(config.payoutAuditRepo, "aztec-scan/aztec-payout-audit");
+  assert.equal(config.payoutAuditBranch, "main");
+  assert.equal(config.payoutAuditRunsPath, "runs");
+});
+
+test("honours payout audit scrape overrides", () => {
+  const config = buildAgentConfig(
+    validEnv({
+      BUTLER_AGENT_PAYOUT_AUDIT_ENABLED: "false",
+      BUTLER_AGENT_PAYOUT_AUDIT_INTERVAL_MS: "123000",
+      BUTLER_AGENT_PAYOUT_AUDIT_REPO: "owner/repo",
+      BUTLER_AGENT_PAYOUT_AUDIT_BRANCH: "release",
+      BUTLER_AGENT_PAYOUT_AUDIT_RUNS_PATH: "/audits/runs/",
+    }),
+    "mainnet",
+    "global",
+  );
+  assert.equal(config.payoutAuditEnabled, false);
+  assert.equal(config.payoutAuditIntervalMs, 123_000);
+  assert.equal(config.payoutAuditRepo, "owner/repo");
+  assert.equal(config.payoutAuditBranch, "release");
+  assert.equal(config.payoutAuditRunsPath, "audits/runs");
+});
+
 // ── native provider id ─────────────────────────────────────────────────────
 
 test("parses AZTEC_STAKING_PROVIDER_ID as a bigint", () => {

@@ -345,6 +345,84 @@ const registerGlobalMetrics = (meter: Meter, config: AgentConfig): void => {
     }
   });
 
+  // ── global: public payout audit freshness ───────────────────────────────
+  const payoutAuditAttributes = (): Attributes | null => {
+    const { global } = getAgentState();
+    const audit = global.payoutAudit;
+    if (!audit) return null;
+    return globalAttributes(global.network, {
+      repo: audit.repo,
+      branch: audit.branch,
+      file: audit.file,
+      run_id: audit.runId,
+      provider_id: audit.providerId,
+    });
+  };
+
+  const payoutAuditPublished = meter.createObservableGauge(
+    metricName("payout_audit_latest_published_timestamp"),
+    {
+      description:
+        "Unix timestamp of the latest GitHub commit touching the latest public payout audit file (fallback: audit finishedAt/startedAt)",
+      unit: "s",
+    },
+  );
+  payoutAuditPublished.addCallback((result) => {
+    const { global } = getAgentState();
+    const attrs = payoutAuditAttributes();
+    if (global.payoutAudit && attrs) {
+      result.observe(global.payoutAudit.publishedTimestamp, attrs);
+    }
+  });
+
+  const payoutAuditAuditTimestamp = meter.createObservableGauge(
+    metricName("payout_audit_latest_audit_timestamp"),
+    { description: "Unix timestamp embedded in the latest payout audit JSON", unit: "s" },
+  );
+  payoutAuditAuditTimestamp.addCallback((result) => {
+    const { global } = getAgentState();
+    const attrs = payoutAuditAttributes();
+    if (global.payoutAudit && attrs) {
+      result.observe(global.payoutAudit.auditTimestamp, attrs);
+    }
+  });
+
+  const payoutAuditFromEpoch = meter.createObservableGauge(
+    metricName("payout_audit_latest_from_epoch"),
+    { description: "fromEpoch covered by the latest public payout audit" },
+  );
+  payoutAuditFromEpoch.addCallback((result) => {
+    const { global } = getAgentState();
+    const attrs = payoutAuditAttributes();
+    if (global.payoutAudit && attrs) {
+      result.observe(global.payoutAudit.fromEpoch, attrs);
+    }
+  });
+
+  const payoutAuditToEpoch = meter.createObservableGauge(
+    metricName("payout_audit_latest_to_epoch"),
+    { description: "toEpoch covered by the latest public payout audit" },
+  );
+  payoutAuditToEpoch.addCallback((result) => {
+    const { global } = getAgentState();
+    const attrs = payoutAuditAttributes();
+    if (global.payoutAudit && attrs) {
+      result.observe(global.payoutAudit.toEpoch, attrs);
+    }
+  });
+
+  const payoutAuditFiles = meter.createObservableGauge(
+    metricName("payout_audit_files_total"),
+    { description: "Number of payout audit JSON files discovered in the public audit repository" },
+  );
+  payoutAuditFiles.addCallback((result) => {
+    const { global } = getAgentState();
+    const audit = global.payoutAudit;
+    if (audit) {
+      result.observe(audit.filesTotal, globalAttributes(global.network, { repo: audit.repo, branch: audit.branch }));
+    }
+  });
+
   // ── global: staking rewards (Part 2 Phase A) ────────────────────────────
   if (config.rewardsEnabled) {
     const rewardsPending = meter.createObservableGauge(
