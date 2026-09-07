@@ -49,7 +49,7 @@ The agent reads the standard per-network base env file
 | `BUTLER_AGENT_REWARDS_INTERVAL_MS` | `3600000` | Rewards scraper interval. |
 | `BUTLER_AGENT_PAYOUT_AUDIT_ENABLED` | `true` | Enable public GitHub payout-audit freshness scrape (`global`/`all` mode). |
 | `BUTLER_AGENT_PAYOUT_AUDIT_INTERVAL_MS` | `900000` | Payout audit scrape interval. |
-| `BUTLER_AGENT_PAYOUT_AUDIT_REPO` | `aztec-scan/aztec-payout-audit` | Public audit repo (`owner/name`). |
+| `BUTLER_AGENT_PAYOUT_AUDIT_REPO` | `ollafinance/aztec-payout-audit` | Public audit repo (`owner/name`). |
 | `BUTLER_AGENT_PAYOUT_AUDIT_BRANCH` | `main` | Public audit repo branch. |
 | `BUTLER_AGENT_PAYOUT_AUDIT_RUNS_PATH` | `runs` | Directory containing `epoch-<from>-<to>-*.json` audits. |
 

@@ -139,7 +139,7 @@ test("enables payout audit scrape by default for global agent config", () => {
   const config = buildAgentConfig(validEnv(), "mainnet", "global");
   assert.equal(config.payoutAuditEnabled, true);
   assert.equal(config.payoutAuditIntervalMs, 900_000);
-  assert.equal(config.payoutAuditRepo, "aztec-scan/aztec-payout-audit");
+  assert.equal(config.payoutAuditRepo, "ollafinance/aztec-payout-audit");
   assert.equal(config.payoutAuditBranch, "main");
   assert.equal(config.payoutAuditRunsPath, "runs");
 });
