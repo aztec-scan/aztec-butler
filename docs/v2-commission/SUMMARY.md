@@ -3,8 +3,8 @@
 This summarizes Aztec's proposed workaround for changing effective provider commission on existing delegated stake. It is based on:
 
 - `docs/v2-commission/forum-post.md`
-- `/home/filip/c/z_EXT/aztec-staking-payout`
-- `/home/filip/c/z_EXT/staking-dashboard`
+- `aztec-staking-payout` project
+- `staking-dashboard` project
 
 ## Short answer
 
@@ -32,12 +32,12 @@ Aztec's tactical v2 workaround is not a new contract path. It is a social/off-ch
 
 The post proposes a socialized minimum commission of **25% = 2500 bips** starting June 18 2026. This is a norm, not an enforced protocol rule.
 
-## Repos cloned / inspected
+## Repos inspected
 
-Cloned under `/home/filip/c/z_EXT`:
+Project origin URLs:
 
-- `/home/filip/c/z_EXT/aztec-staking-payout`
-- `/home/filip/c/z_EXT/staking-dashboard`
+- `aztec-staking-payout`: `https://github.com/AztecProtocol/aztec-staking-payout.git`
+- `staking-dashboard`: `https://github.com/AztecProtocol/staking-dashboard.git`
 
 ### `aztec-staking-payout`
 

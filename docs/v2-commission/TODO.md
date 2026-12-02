@@ -15,7 +15,8 @@ Operational checklist for moving Aztecscan from immutable on-chain split payouts
 
 ## One-time setup before first payout
 
-- [ ] Clone/use `/home/filip/c/z_EXT/aztec-staking-payout` for the payout runner.
+- [ ] Clone/use the `aztec-staking-payout` project for the payout runner.
+  - Git origin URL: `https://github.com/AztecProtocol/aztec-staking-payout.git`
 - [ ] Create `config.yaml` from `config.example.yaml`.
 - [ ] Fill in:
   - [ ] `tokenAddress`
